@@ -1,0 +1,8 @@
+<resources>
+    <!-- Compose kendi Material3 temasını (GlobalHealthPlatformTheme) çalışma zamanında uygular;
+         bu platform teması yalnızca Activity açılırken kısa süre görünen sistem çerçevesi içindir. -->
+    <style name="Theme.GlobalHealthPlatform" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#006D39</item>
+        <item name="android:navigationBarColor">#006D39</item>
+    </style>
+</resources>

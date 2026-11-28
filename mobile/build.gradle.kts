@@ -17,10 +17,25 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Sunucu tarafı AI yemek-analizi proxy'si ve USDA anahtarı: gerçek değerler
+        // local.properties veya CI secret'larından gelir; burada boş varsayılanlar güvenlidir
+        // (repository katmanı boş anahtarla "yapılandırılmadı" durumuna düşer, çökmez).
+        buildConfigField("String", "FOOD_VISION_BASE_URL", "\"${project.findProperty("FOOD_VISION_BASE_URL") ?: ""}\"")
+        buildConfigField("String", "FOOD_VISION_API_KEY", "\"${project.findProperty("FOOD_VISION_API_KEY") ?: ""}\"")
+        buildConfigField("String", "USDA_API_KEY", "\"${project.findProperty("USDA_API_KEY") ?: ""}\"")
+        buildConfigField("String", "ADMOB_APP_ID", "\"${project.findProperty("ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"}\"")
+        buildConfigField("String", "ADMOB_BANNER_UNIT_ID", "\"${project.findProperty("ADMOB_BANNER_UNIT_ID") ?: "ca-app-pub-3940256099942544/9214589741"}\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_UNIT_ID", "\"${project.findProperty("ADMOB_INTERSTITIAL_UNIT_ID") ?: "ca-app-pub-3940256099942544/1033173712"}\"")
+        buildConfigField("String", "ADMOB_REWARDED_UNIT_ID", "\"${project.findProperty("ADMOB_REWARDED_UNIT_ID") ?: "ca-app-pub-3940256099942544/5224354917"}\"")
+
+        manifestPlaceholders["admobAppId"] =
+            (project.findProperty("ADMOB_APP_ID") as String? ?: "ca-app-pub-3940256099942544~3347511713")
     }
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     compileOptions {
@@ -44,6 +59,8 @@ dependencies {
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.activity.compose)
 
     implementation(platform(libs.androidx.compose.bom))
@@ -52,6 +69,7 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material3.adaptive)
+    implementation(libs.androidx.material.icons.extended)
     debugImplementation(libs.androidx.ui.tooling)
 
     implementation(libs.hilt.android)
