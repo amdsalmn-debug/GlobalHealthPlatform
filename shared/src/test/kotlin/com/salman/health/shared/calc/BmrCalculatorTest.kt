@@ -15,8 +15,8 @@ class BmrCalculatorTest {
 
     @Test
     fun `female Mifflin-St Jeor matches reference value`() {
-        // 65kg, 165cm, 28 yaşında kadın -> 10*65 + 6.25*165 - 5*28 - 161 = 1502.25
+        // 65kg, 165cm, 28 yaşında kadın -> 10*65 + 6.25*165 - 5*28 - 161 = 1380.25
         val bmr = BmrCalculator.calculate(weightKg = 65.0, heightCm = 165.0, ageYears = 28, gender = Gender.FEMALE)
-        assertEquals(1502.25, bmr, 0.001)
+        assertEquals(1380.25, bmr, 0.001)
     }
 }
