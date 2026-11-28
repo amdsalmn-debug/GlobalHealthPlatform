@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Settings
@@ -32,12 +33,14 @@ import com.salman.health.mobile.ui.HomeDashboardScreen
 import com.salman.health.mobile.ui.MedicalDisclaimerScreen
 import com.salman.health.mobile.ui.theme.GlobalHealthPlatformTheme
 import com.salman.health.mobile.viewmodel.RootViewModel
+import com.salman.health.mobile.weather.WeatherScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 private enum class AppDestination(val label: String) {
     HOME("Özet"),
     CAMERA("Kamera"),
     MEAL("Beslenme"),
+    WEATHER("Koşu"),
     SETTINGS("Ayarlar"),
 }
 
@@ -87,6 +90,12 @@ private fun RootNavigation() {
                     label = { Text(AppDestination.MEAL.label) },
                 )
                 NavigationBarItem(
+                    selected = current == AppDestination.WEATHER,
+                    onClick = { current = AppDestination.WEATHER },
+                    icon = { Icon(Icons.Filled.Cloud, contentDescription = null) },
+                    label = { Text(AppDestination.WEATHER.label) },
+                )
+                NavigationBarItem(
                     selected = current == AppDestination.SETTINGS,
                     onClick = { current = AppDestination.SETTINGS },
                     icon = { Icon(Icons.Filled.Settings, contentDescription = null) },
@@ -103,6 +112,7 @@ private fun RootNavigation() {
                     FoodCameraScreen(viewModel = viewModel, onClose = { current = AppDestination.HOME })
                 }
                 AppDestination.MEAL -> ManualMealScreen()
+                AppDestination.WEATHER -> WeatherScreen()
                 AppDestination.SETTINGS -> AboutScreen()
             }
         }

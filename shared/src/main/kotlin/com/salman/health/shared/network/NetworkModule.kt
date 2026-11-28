@@ -4,6 +4,7 @@ import com.salman.health.shared.network.foodvision.FoodVisionApi
 import com.salman.health.shared.network.foodvision.FoodVisionConfig
 import com.salman.health.shared.network.openfoodfacts.OpenFoodFactsApi
 import com.salman.health.shared.network.usda.UsdaFoodDataApi
+import com.salman.health.shared.network.weather.OpenMeteoApi
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
@@ -88,4 +89,19 @@ object NetworkModule {
     @Singleton
     fun provideFoodVisionApi(@Named("foodVision") retrofit: Retrofit): FoodVisionApi =
         retrofit.create(FoodVisionApi::class.java)
+
+    @Provides
+    @Singleton
+    @Named("openMeteo")
+    fun provideOpenMeteoRetrofit(client: OkHttpClient, moshi: Moshi): Retrofit =
+        Retrofit.Builder()
+            .baseUrl(OpenMeteoApi.BASE_URL)
+            .client(client)
+            .addConverterFactory(MoshiConverterFactory.create(moshi))
+            .build()
+
+    @Provides
+    @Singleton
+    fun provideOpenMeteoApi(@Named("openMeteo") retrofit: Retrofit): OpenMeteoApi =
+        retrofit.create(OpenMeteoApi::class.java)
 }
