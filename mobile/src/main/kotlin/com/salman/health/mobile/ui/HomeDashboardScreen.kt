@@ -34,8 +34,8 @@ fun HomeDashboardScreen() {
 
         DashboardMetricCard(title = "Beslenme", subtitle = "Kamera ile fotoğraf çekerek veya Beslenme sekmesinden manuel olarak öğün ekleyin.")
         DashboardMetricCard(title = "Koşu & Hava Durumu", subtitle = "Konumunuza göre koşu uygunluk skoru, kıyafet önerisi ve hava kötüyse otomatik ev antrenmanı için \"Koşu\" sekmesine bakın.")
-        DashboardMetricCard(title = "Sağlık Takibi", subtitle = "BMI, BMR, TDEE, su ihtiyacı ve tansiyon takibi (Faz 4).")
-        DashboardMetricCard(title = "Wear OS", subtitle = "Saatinizle canlı nabız ve koşu senkronizasyonu (Faz 5).")
+        DashboardMetricCard(title = "Sağlık Takibi", subtitle = "BMI, BMR, TDEE, su ihtiyacı, tansiyon geçmişi, GPS koşu takibi ve hatırlatıcılar için \"Sağlık\" sekmesine bakın.")
+        DashboardMetricCard(title = "Wear OS", subtitle = "Saatinizle canlı nabız senkronizasyonu \"Sağlık\" sekmesinde görüntülenir.")
     }
 }
 

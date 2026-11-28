@@ -17,11 +17,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.salman.health.mobile.alarms.ReminderScreen
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private val tabTitles = listOf("Vücut", "Tansiyon", "Koşu")
+private val tabTitles = listOf("Vücut", "Tansiyon", "Koşu", "Hatırlatıcı")
 
 @Composable
 fun HealthScreen() {
@@ -51,7 +52,8 @@ fun HealthScreen() {
         when (selectedTab) {
             0 -> BodyAnalysisScreen()
             1 -> BloodPressureScreen()
-            else -> RunScreen()
+            2 -> RunScreen()
+            else -> ReminderScreen()
         }
     }
 }

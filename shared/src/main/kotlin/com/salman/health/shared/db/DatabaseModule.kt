@@ -33,4 +33,7 @@ object DatabaseModule {
 
     @Provides
     fun provideBloodPressureRecordDao(db: AppDatabase) = db.bloodPressureRecordDao()
+
+    @Provides
+    fun provideReminderDao(db: AppDatabase) = db.reminderDao()
 }

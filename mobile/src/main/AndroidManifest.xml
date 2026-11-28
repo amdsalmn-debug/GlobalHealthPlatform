@@ -6,6 +6,7 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
 
@@ -68,6 +69,16 @@
                 <data android:scheme="wear" android:host="*" />
             </intent-filter>
         </service>
+
+        <!-- Hatırlatıcı alarmları: AlarmManager tarafından tetiklenir, dışa açık olmasına gerek yok. -->
+        <receiver android:name=".alarms.ReminderBroadcastReceiver" android:exported="false" />
+
+        <!-- Cihaz yeniden başladığında aktif hatırlatıcıları yeniden kurar. -->
+        <receiver android:name=".alarms.BootCompletedReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"
