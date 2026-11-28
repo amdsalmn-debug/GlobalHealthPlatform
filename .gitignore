@@ -1,0 +1,25 @@
+*.iml
+.gradle/
+local.properties
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iws
+*.ipr
+
+# Module build outputs
+shared/build/
+mobile/build/
+wear/build/
+
+# Keep the wrapper jar
+!gradle/wrapper/gradle-wrapper.jar
