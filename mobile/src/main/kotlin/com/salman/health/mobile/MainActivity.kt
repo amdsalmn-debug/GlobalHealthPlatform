@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Settings
@@ -27,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.salman.health.mobile.camera.FoodCameraScreen
 import com.salman.health.mobile.camera.FoodVisionViewModel
+import com.salman.health.mobile.health.HealthScreen
 import com.salman.health.mobile.meal.ManualMealScreen
 import com.salman.health.mobile.settings.AboutScreen
 import com.salman.health.mobile.ui.HomeDashboardScreen
@@ -40,7 +42,8 @@ private enum class AppDestination(val label: String) {
     HOME("Özet"),
     CAMERA("Kamera"),
     MEAL("Beslenme"),
-    WEATHER("Koşu"),
+    WEATHER("Hava Durumu"),
+    HEALTH("Sağlık"),
     SETTINGS("Ayarlar"),
 }
 
@@ -96,6 +99,12 @@ private fun RootNavigation() {
                     label = { Text(AppDestination.WEATHER.label) },
                 )
                 NavigationBarItem(
+                    selected = current == AppDestination.HEALTH,
+                    onClick = { current = AppDestination.HEALTH },
+                    icon = { Icon(Icons.Filled.FavoriteBorder, contentDescription = null) },
+                    label = { Text(AppDestination.HEALTH.label) },
+                )
+                NavigationBarItem(
                     selected = current == AppDestination.SETTINGS,
                     onClick = { current = AppDestination.SETTINGS },
                     icon = { Icon(Icons.Filled.Settings, contentDescription = null) },
@@ -113,6 +122,7 @@ private fun RootNavigation() {
                 }
                 AppDestination.MEAL -> ManualMealScreen()
                 AppDestination.WEATHER -> WeatherScreen()
+                AppDestination.HEALTH -> HealthScreen()
                 AppDestination.SETTINGS -> AboutScreen()
             }
         }
