@@ -80,6 +80,10 @@ dependencies {
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
+    // CameraX'in ListenableFuture (ProcessCameraProvider.getInstance) kullanımı, AdMob'un
+    // taşıdığı tam Guava ile aksi halde çakışıp "Cannot access class ListenableFuture"
+    // derleme hatası veriyor; sürümü açıkça sabitleyerek çakışmayı çözüyoruz.
+    implementation(libs.guava)
 
     implementation(libs.play.services.location)
     implementation(libs.androidx.work.runtime.ktx)
