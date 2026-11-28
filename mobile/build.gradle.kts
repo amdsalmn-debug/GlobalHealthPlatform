@@ -88,6 +88,10 @@ dependencies {
     implementation(libs.play.services.location)
     implementation(libs.androidx.work.runtime.ktx)
 
+    // Wear OS veri katmanı: saatten gelen canlı nabız mesajlarını almak için
+    // (AdMob'un aksine bu bağımlılık :wear modülüyle paylaşılabilir, sorun teşkil etmez).
+    implementation(libs.play.services.wearable)
+
     // AdMob + UMP: yalnızca :mobile modülünde, :wear'da KESİNLİKLE YOK.
     implementation(libs.play.services.ads)
     implementation(libs.user.messaging.platform)

@@ -49,11 +49,13 @@ dependencies {
     implementation(libs.wear.compose.foundation)
     implementation(libs.wear.tooling.preview)
     implementation(libs.play.services.wearable)
+    implementation(libs.kotlinx.coroutines.play.services)
 
     implementation(libs.androidx.health.services.client)
     implementation(libs.androidx.health.connect.client)
 
     implementation(libs.hilt.android)
+    implementation(libs.hilt.navigation.compose)
     ksp(libs.hilt.compiler)
 
     // KRİTİK: AdMob / play-services-ads BU MODÜLE KESİNLİKLE EKLENMEYECEK.
