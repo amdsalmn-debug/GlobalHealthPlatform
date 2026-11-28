@@ -47,9 +47,26 @@ android {
         jvmTarget = "17"
     }
 
+    // Play Console yayını için imzalı release derlemesi: gerçek bir keystore CI secret'ları
+    // (RELEASE_KEYSTORE_PATH/PASSWORD/RELEASE_KEY_ALIAS/RELEASE_KEY_PASSWORD) ile sağlanana kadar
+    // debug imzasına düşer, böylece bu secret'lar olmadan da CI derlemesi kırılmaz.
+    signingConfigs {
+        create("release") {
+            val storePath = System.getenv("RELEASE_KEYSTORE_PATH")
+            if (!storePath.isNullOrBlank()) {
+                storeFile = file(storePath)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            val releaseSigning = signingConfigs.getByName("release")
+            signingConfig = if (releaseSigning.storeFile != null) releaseSigning else signingConfigs.getByName("debug")
         }
     }
 }

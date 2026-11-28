@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gizlilik Politikası — Global Sağlık Platformu</title>
+<style>
+  :root { color-scheme: light; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+    line-height: 1.65;
+    color: #1c1c1e;
+    background: #fafafa;
+  }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  .updated { color: #666; font-size: 0.9rem; margin-bottom: 28px; }
+  h2 { font-size: 1.15rem; margin-top: 36px; border-bottom: 1px solid #e2e2e2; padding-bottom: 6px; }
+  p, li { font-size: 0.98rem; }
+  ul { padding-left: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.92rem; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f0f0f0; }
+  .contact { background: #fff; border: 1px solid #e2e2e2; border-radius: 8px; padding: 16px 20px; margin-top: 12px; }
+  footer { margin-top: 48px; color: #888; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <h1>Gizlilik Politikası</h1>
+  <p class="updated">Global Sağlık Platformu (Global Spor, Beslenme ve Sağlık Kontrol Platformu) · Son güncelleme: 29 Kasım 2026</p>
+
+  <p>
+    Bu gizlilik politikası, "Global Sağlık Platformu" Android ve Wear OS uygulamasının (bundan sonra
+    "Uygulama") hangi verileri hangi amaçla işlediğini açıklar. Uygulama, Murat Salman tarafından
+    geliştirilmiş ve işletilmektedir.
+  </p>
+
+  <h2>1. Genel İlke: Veriniz Öncelikle Cihazınızda Kalır</h2>
+  <p>
+    Uygulama "önce çevrimdışı" (offline-first) mantığıyla çalışır. Vücut ölçümleri, tansiyon kayıtları,
+    öğün geçmişi ve hatırlatıcı ayarları gibi kişisel sağlık verileriniz, cihazınızdaki yerel bir
+    veritabanında (Room/SQLite) saklanır. Bu veriler, siz açıkça paylaşmadığınız (örn. tansiyon raporunu
+    PDF olarak dışa aktarıp başka bir uygulamayla paylaşmanız) sürece bizim veya üçüncü bir tarafın
+    sunucularına aktarılmaz.
+  </p>
+
+  <h2>2. İşlenen Veri Türleri</h2>
+  <table>
+    <tr><th>Veri Türü</th><th>Toplanma Amacı</th><th>Saklama Yeri</th></tr>
+    <tr>
+      <td>Vücut ölçümleri (boy, kilo, yaş, cinsiyet, aktivite seviyesi)</td>
+      <td>BMI, BMR, TDEE ve günlük su ihtiyacı hesaplamak</td>
+      <td>Yalnızca cihazda (Room) ve isteğe bağlı olarak Android Health Connect</td>
+    </tr>
+    <tr>
+      <td>Tansiyon ölçümleri</td>
+      <td>Geçmiş takibi ve PDF rapor oluşturma</td>
+      <td>Yalnızca cihazda; PDF yalnızca siz paylaştığınızda cihaz dışına çıkar</td>
+    </tr>
+    <tr>
+      <td>Konum (GPS)</td>
+      <td>Koşu/yürüyüş mesafe-süre takibi ve bölgenize özel hava durumu / koşu uygunluk skoru</td>
+      <td>Yalnızca cihazda; sunucularımıza gönderilmez (hava durumu sorgusu yalnızca enlem/boylam içerir, kimliğinizle ilişkilendirilmez)</td>
+    </tr>
+    <tr>
+      <td>Kamera görüntüleri (yemek fotoğrafları)</td>
+      <td>Yapay zekâ destekli besin tanıma</td>
+      <td>Fotoğraf, analiz için yapay zekâ servis sağlayıcısına (Gemini/OpenAI Vision uyumlu uç nokta) gönderilir; sonuç döndükten sonra uygulama tarafında saklanmaz</td>
+    </tr>
+    <tr>
+      <td>Kalp atış hızı ve egzersiz oturumları (Wear OS)</td>
+      <td>Antrenman sırasında canlı nabız takibi, telefon ile senkronizasyon</td>
+      <td>Saat ve telefon arasında doğrudan (Wear Data Layer API), isteğe bağlı olarak Health Connect'e yazılır</td>
+    </tr>
+    <tr>
+      <td>Reklam kimliği ve cihaz bilgisi</td>
+      <td>Google AdMob aracılığıyla reklam gösterimi (yalnızca telefon/tablet sürümünde; Wear OS sürümünde reklam YOKTUR)</td>
+      <td>Google tarafından, sizin onay tercihlerinize göre işlenir (bkz. Bölüm 4)</td>
+    </tr>
+  </table>
+
+  <h2>3. Health Connect</h2>
+  <p>
+    Uygulama, Android Health Connect ile entegredir. Health Connect izinleri her zaman isteğe bağlıdır;
+    izin vermeseniz dahi uygulamanın temel özellikleri çalışmaya devam eder. Health Connect üzerinden
+    okunan veya yazılan veriler, Google'ın Health Connect gizlilik ilkelerine tabidir ve istediğiniz zaman
+    Health Connect ayarlarından erişimi iptal edebilir veya verileri silebilirsiniz.
+  </p>
+
+  <h2>4. Reklamlar ve Onay Yönetimi (UMP/GDPR)</h2>
+  <p>
+    Telefon/tablet sürümünde Google AdMob aracılığıyla reklam gösterilir. Avrupa Ekonomik Alanı, İngiltere
+    ve benzer düzenlemelere tabi bölgelerdeki kullanıcılara, uygulama ilk açıldığında Google'ın
+    Kullanıcı Mesajlaşma Platformu (UMP) üzerinden bir onay formu gösterilir. Tercihinizi "Ayarlar &gt;
+    Hakkında" bölümündeki "Gizlilik Tercihleri" düğmesinden dilediğiniz zaman değiştirebilirsiniz.
+    Wear OS sürümünde hiçbir reklam bileşeni bulunmaz.
+  </p>
+
+  <h2>5. Üçüncü Taraf Servisler</h2>
+  <ul>
+    <li><strong>Open Food Facts</strong> ve <strong>USDA FoodData Central</strong> — besin veritabanı sorguları (ürün adı/barkod gönderilir, kişisel veri gönderilmez).</li>
+    <li><strong>Open-Meteo</strong> — konumunuza göre hava durumu sorgusu (yalnızca enlem/boylam gönderilir).</li>
+    <li><strong>Google AdMob / UMP</strong> — reklam gösterimi ve gizlilik onay yönetimi.</li>
+    <li><strong>Yapay zekâ görsel analiz servisi</strong> (Gemini/OpenAI Vision uyumlu) — yemek fotoğrafı analizi.</li>
+  </ul>
+
+  <h2>6. Verilerinizin Silinmesi</h2>
+  <p>
+    Uygulamayı cihazınızdan kaldırdığınızda yerel veritabanı tamamen silinir. Health Connect'e yazılmış
+    veriler ayrıca Health Connect uygulaması üzerinden silinmelidir. Silme talepleri için Bölüm 7'deki
+    iletişim adresini kullanabilirsiniz.
+  </p>
+
+  <h2>7. Çocukların Gizliliği</h2>
+  <p>
+    Uygulama genel kullanıcı kitlesine yöneliktir ve bilinçli olarak 13 yaşından küçük çocuklardan veri
+    toplamaz.
+  </p>
+
+  <h2>8. Tıbbi Sorumluluk Reddi</h2>
+  <p>
+    Uygulamadaki hesaplamalar (BMI, BMR, TDEE, koşu uygunluk skoru vb.) yalnızca bilgilendirme amaçlıdır
+    ve profesyonel tıbbi tavsiye, teşhis veya tedavi yerine geçmez. Sağlık kararları için lütfen bir
+    hekime danışın.
+  </p>
+
+  <h2>9. Bu Politikadaki Değişiklikler</h2>
+  <p>
+    Bu gizlilik politikası güncellenebilir. Önemli değişiklikler uygulama içinde bildirilir.
+  </p>
+
+  <h2>10. İletişim</h2>
+  <div class="contact">
+    <p>Geliştirici: Murat Salman</p>
+    <p>Web: <a href="https://www.projeindir.com.tr">projeindir.com.tr</a></p>
+  </div>
+
+  <footer>Global Sağlık Platformu — Gizlilik Politikası</footer>
+</body>
+</html>

@@ -26,6 +26,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.salman.health.mobile.ads.AdsConsentManager
+import com.salman.health.mobile.ads.AdsState
 import com.salman.health.mobile.camera.FoodCameraScreen
 import com.salman.health.mobile.camera.FoodVisionViewModel
 import com.salman.health.mobile.health.HealthScreen
@@ -51,6 +53,11 @@ private enum class AppDestination(val label: String) {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // GDPR/UMP onay akışı: reklamlar yalnızca bu tamamlandıktan ve izin verildikten sonra
+        // yüklenir. Reklamsız akış (tıbbi içerik, temel ekranlar) bu akıştan etkilenmez.
+        AdsConsentManager(this).gatherConsent { canRequestAds -> AdsState.update(canRequestAds) }
+
         setContent {
             GlobalHealthPlatformTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {

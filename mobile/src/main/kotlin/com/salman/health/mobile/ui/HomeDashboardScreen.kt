@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.salman.health.mobile.ads.BannerAdView
 
 @Composable
 fun HomeDashboardScreen() {
@@ -36,6 +37,9 @@ fun HomeDashboardScreen() {
         DashboardMetricCard(title = "Koşu & Hava Durumu", subtitle = "Konumunuza göre koşu uygunluk skoru, kıyafet önerisi ve hava kötüyse otomatik ev antrenmanı için \"Koşu\" sekmesine bakın.")
         DashboardMetricCard(title = "Sağlık Takibi", subtitle = "BMI, BMR, TDEE, su ihtiyacı, tansiyon geçmişi, GPS koşu takibi ve hatırlatıcılar için \"Sağlık\" sekmesine bakın.")
         DashboardMetricCard(title = "Wear OS", subtitle = "Saatinizle canlı nabız senkronizasyonu \"Sağlık\" sekmesinde görüntülenir.")
+
+        // Gizlilik onayı (UMP) tamamlanıp izin verilene kadar hiçbir şey göstermez.
+        BannerAdView()
     }
 }
 

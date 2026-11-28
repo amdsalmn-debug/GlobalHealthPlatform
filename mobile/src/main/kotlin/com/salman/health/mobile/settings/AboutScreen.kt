@@ -1,5 +1,6 @@
 package com.salman.health.mobile.settings
 
+import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -7,18 +8,23 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Divider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.salman.health.mobile.BuildConfig
+import com.salman.health.mobile.ads.AdsConsentManager
 
 @Composable
 fun AboutScreen() {
+    val context = LocalContext.current
+    val activity = context as? Activity
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -59,6 +65,11 @@ fun AboutScreen() {
                         "bağlantılara bakınız.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
+                if (activity != null) {
+                    Button(onClick = { AdsConsentManager(activity).showPrivacyOptionsForm {} }) {
+                        Text("Gizlilik Tercihleri (Reklam Onayı)")
+                    }
+                }
             }
         }
     }
