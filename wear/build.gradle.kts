@@ -53,6 +53,10 @@ dependencies {
 
     implementation(libs.androidx.health.services.client)
     implementation(libs.androidx.health.connect.client)
+    // health-services-client'ın ListenableFuture (unregisterMeasureCallbackAsync) kullanımı,
+    // :mobile'daki CameraX+AdMob çakışmasıyla aynı kökten: "Cannot access class
+    // ListenableFuture" derleme hatasını, sürümü açıkça sabitleyerek çözüyoruz.
+    implementation(libs.guava)
 
     implementation(libs.hilt.android)
     implementation(libs.hilt.navigation.compose)

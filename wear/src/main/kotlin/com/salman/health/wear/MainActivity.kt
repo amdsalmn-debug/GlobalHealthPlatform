@@ -63,9 +63,10 @@ private fun WearHomeScreen() {
 
         if (!hasBodySensorsPermission) {
             Text("Nabız için izin gerekli", style = MaterialTheme.typography.caption1)
-            Chip(onClick = { permissionLauncher.launch(Manifest.permission.BODY_SENSORS) }) {
-                Text("İzin Ver")
-            }
+            Chip(
+                onClick = { permissionLauncher.launch(Manifest.permission.BODY_SENSORS) },
+                label = { Text("İzin Ver") },
+            )
             return
         }
 
@@ -80,8 +81,9 @@ private fun WearHomeScreen() {
             text = if (uiState.availability == HeartRateAvailability.AVAILABLE) "Sensör aktif" else "Saati bileğinize takın",
             style = MaterialTheme.typography.caption2,
         )
-        Chip(onClick = viewModel::toggleSync) {
-            Text(if (uiState.isSyncing) "Durdur" else "Telefona Gönder")
-        }
+        Chip(
+            onClick = viewModel::toggleSync,
+            label = { Text(if (uiState.isSyncing) "Durdur" else "Telefona Gönder") },
+        )
     }
 }
